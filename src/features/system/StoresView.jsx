@@ -199,10 +199,7 @@ export function StoresView() {
       )}
 
       {selectedStore && (
-        <StoreDetailModal
-          store={selectedStore}
-          onClose={() => setSelectedStore(null)}
-        />
+        <StoreDetailModal store={selectedStore} onClose={() => setSelectedStore(null)} />
       )}
 
       {deactivateTarget && (
@@ -604,7 +601,12 @@ function StoreDetailModal({ store, onClose }) {
               </div>
               <div
                 className="form-field"
-                style={{ justifyContent: 'flex-end', flexDirection: 'row', alignItems: 'flex-end', gap: 8 }}
+                style={{
+                  justifyContent: 'flex-end',
+                  flexDirection: 'row',
+                  alignItems: 'flex-end',
+                  gap: 8,
+                }}
               >
                 <button
                   type="button"

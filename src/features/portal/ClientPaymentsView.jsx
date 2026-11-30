@@ -113,11 +113,7 @@ export function ClientPaymentsView() {
       </div>
 
       {detail && (
-        <Modal
-          title={`Detalle de pago #${detail.id}`}
-          onClose={() => setDetail(null)}
-          size="lg"
-        >
+        <Modal title={`Detalle de pago #${detail.id}`} onClose={() => setDetail(null)} size="lg">
           {detailLoading ? (
             <div className="empty-state" role="status">
               Cargando imputación por cuota…

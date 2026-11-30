@@ -1,11 +1,19 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { clientsApi, paymentsApi, statementsApi } from '../../api/services.js';
 import { DataTable } from '../../components/DataTable.jsx';
-import { PaymentDetailContent, StatementDetailContent } from '../../components/FinancialDetails.jsx';
+import {
+  PaymentDetailContent,
+  StatementDetailContent,
+} from '../../components/FinancialDetails.jsx';
 import { Icon } from '../../components/Icon.jsx';
 import { Modal } from '../../components/Modal.jsx';
 import { StatusBadge } from '../../components/StatusBadge.jsx';
-import { formatDate, formatDateTime, formatMoney, toIsoLocalDateTime } from '../../lib/formatters.js';
+import {
+  formatDate,
+  formatDateTime,
+  formatMoney,
+  toIsoLocalDateTime,
+} from '../../lib/formatters.js';
 
 export function StatementsView({ storeId }) {
   const [clientIdFilter, setClientIdFilter] = useState('');
@@ -247,7 +255,11 @@ export function StatementsView({ storeId }) {
       )}
 
       {paidResult && (
-        <Modal title={`Pago registrado #${paidResult.id}`} onClose={() => setPaidResult(null)} size="lg">
+        <Modal
+          title={`Pago registrado #${paidResult.id}`}
+          onClose={() => setPaidResult(null)}
+          size="lg"
+        >
           <PaymentDetailContent payment={paidResult} />
         </Modal>
       )}

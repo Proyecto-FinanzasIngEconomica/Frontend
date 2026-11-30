@@ -157,11 +157,7 @@ export function LoginPage({ onSignedIn, notice, theme, onToggleTheme }) {
             }}
           >
             <span>La cuenta se bloquea tras 5 intentos fallidos.</span>
-            <button
-              type="button"
-              className="btn btn-sm"
-              onClick={() => setHelpOpen(true)}
-            >
+            <button type="button" className="btn btn-sm" onClick={() => setHelpOpen(true)}>
               <Icon name="help" size={13} />
               <span>Ayuda</span>
             </button>

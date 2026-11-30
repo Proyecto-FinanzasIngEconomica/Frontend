@@ -27,7 +27,7 @@ export function buildQuery(params = {}) {
 
 export function createHttpClient({
   baseUrl = '',
-  fetchImpl = globalThis.fetch,
+  fetchImpl = null,
   timeoutMs = 15000,
   getAccessToken = () => null,
   onUnauthorized = null,
@@ -35,6 +35,7 @@ export function createHttpClient({
   async function request(method, path, body, options = {}) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
+    const transport = fetchImpl || globalThis.fetch;
 
     try {
       const token = getAccessToken();
@@ -46,7 +47,7 @@ export function createHttpClient({
         headers.Authorization = `Bearer ${token}`;
       }
 
-      const response = await fetchImpl(`${baseUrl.replace(/\/$/, '')}${path}`, {
+      const response = await transport(`${baseUrl.replace(/\/$/, '')}${path}`, {
         method,
         headers,
         credentials: 'omit',
@@ -102,7 +103,8 @@ export function createHttpClient({
   }
 
   return {
-    get: (path, params, options) => request('GET', `${path}${buildQuery(params)}`, undefined, options),
+    get: (path, params, options) =>
+      request('GET', `${path}${buildQuery(params)}`, undefined, options),
     post: (path, body, options) => request('POST', path, body, options),
     put: (path, body, options) => request('PUT', path, body, options),
     patch: (path, body, options) => request('PATCH', path, body, options),

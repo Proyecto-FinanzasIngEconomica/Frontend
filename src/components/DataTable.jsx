@@ -102,7 +102,11 @@ export function DataTable({
             <thead>
               <tr>
                 {columns.map((col) => (
-                  <th key={col.key} scope="col" className={col.align === 'right' ? 'align-right' : ''}>
+                  <th
+                    key={col.key}
+                    scope="col"
+                    className={col.align === 'right' ? 'align-right' : ''}
+                  >
                     {col.sortable !== false ? (
                       <button
                         type="button"

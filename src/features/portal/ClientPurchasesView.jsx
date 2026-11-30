@@ -120,11 +120,7 @@ export function ClientPurchasesView() {
       </div>
 
       {detail && (
-        <Modal
-          title={`Compra #${detail.id}`}
-          onClose={() => setDetail(null)}
-          size="lg"
-        >
+        <Modal title={`Compra #${detail.id}`} onClose={() => setDetail(null)} size="lg">
           {detailLoading ? (
             <div className="empty-state" role="status">
               Cargando detalle de compra…

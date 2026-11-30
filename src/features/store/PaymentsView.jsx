@@ -4,7 +4,12 @@ import { DataTable } from '../../components/DataTable.jsx';
 import { PaymentDetailContent } from '../../components/FinancialDetails.jsx';
 import { Icon } from '../../components/Icon.jsx';
 import { Modal } from '../../components/Modal.jsx';
-import { formatDate, formatDateTime, formatMoney, toIsoLocalDateTime } from '../../lib/formatters.js';
+import {
+  formatDate,
+  formatDateTime,
+  formatMoney,
+  toIsoLocalDateTime,
+} from '../../lib/formatters.js';
 
 export function PaymentsView({ storeId }) {
   const [clientIdFilter, setClientIdFilter] = useState('');

@@ -117,11 +117,7 @@ export function ClientStatementsView() {
       </div>
 
       {detail && (
-        <Modal
-          title={`Estado de cuenta #${detail.id}`}
-          onClose={() => setDetail(null)}
-          size="lg"
-        >
+        <Modal title={`Estado de cuenta #${detail.id}`} onClose={() => setDetail(null)} size="lg">
           {detailLoading ? (
             <div className="empty-state" role="status">
               Cargando detalle del estado de cuenta…

@@ -5,7 +5,12 @@ import { PurchaseDetailContent } from '../../components/FinancialDetails.jsx';
 import { Icon } from '../../components/Icon.jsx';
 import { Modal } from '../../components/Modal.jsx';
 import { MODALITY_LABELS, PURCHASE_MODALITIES } from '../../lib/enums.js';
-import { formatDate, formatDateTime, formatMoney, toIsoLocalDateTime } from '../../lib/formatters.js';
+import {
+  formatDate,
+  formatDateTime,
+  formatMoney,
+  toIsoLocalDateTime,
+} from '../../lib/formatters.js';
 
 export function PurchasesView({ storeId }) {
   const [clientIdFilter, setClientIdFilter] = useState('');

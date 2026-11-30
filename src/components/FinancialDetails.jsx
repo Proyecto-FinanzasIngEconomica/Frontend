@@ -156,21 +156,15 @@ export function StatementDetailContent({ statement, onPayClick }) {
       <div className="metrics-grid">
         <div className="metric-card">
           <span className="metric-label">Cuotas del ciclo</span>
-          <strong className="metric-value">
-            {formatMoney(statement.currentAmount, currency)}
-          </strong>
+          <strong className="metric-value">{formatMoney(statement.currentAmount, currency)}</strong>
         </div>
         <div className="metric-card">
           <span className="metric-label">Arrastrado vencido</span>
-          <strong className="metric-value">
-            {formatMoney(statement.overdueAmount, currency)}
-          </strong>
+          <strong className="metric-value">{formatMoney(statement.overdueAmount, currency)}</strong>
         </div>
         <div className="metric-card">
           <span className="metric-label">Mora proyectada</span>
-          <strong className="metric-value">
-            {formatMoney(statement.lateInterest, currency)}
-          </strong>
+          <strong className="metric-value">{formatMoney(statement.lateInterest, currency)}</strong>
           <span className="metric-note">Al {formatDate(statement.paymentDate)}</span>
         </div>
         <div className="metric-card">
@@ -196,7 +190,11 @@ export function StatementDetailContent({ statement, onPayClick }) {
             items={[
               { label: 'Estado de cuenta', value: `#${statement.id}`, tabular: true },
               { label: 'Cliente', value: `#${statement.clientId}`, tabular: true },
-              { label: 'Fecha de corte', value: formatDate(statement.cycleCutoffDate), tabular: true },
+              {
+                label: 'Fecha de corte',
+                value: formatDate(statement.cycleCutoffDate),
+                tabular: true,
+              },
               { label: 'Fecha de pago', value: formatDate(statement.paymentDate), tabular: true },
               { label: 'Emitido el', value: formatDateTime(statement.issuedAt), tabular: true },
               { label: 'Estado', value: <StatusBadge status={statement.status} /> },
@@ -204,11 +202,7 @@ export function StatementDetailContent({ statement, onPayClick }) {
           />
         </div>
         {onPayClick && statement.status === 'ISSUED' && (
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={() => onPayClick(statement)}
-          >
+          <button type="button" className="btn btn-primary" onClick={() => onPayClick(statement)}>
             Registrar pago
           </button>
         )}
@@ -309,7 +303,9 @@ export function PaymentDetailContent({ payment }) {
         </div>
         <div className="metric-card">
           <span className="metric-label">Total pagado</span>
-          <strong className="metric-value accent">{formatMoney(payment.totalPaid, currency)}</strong>
+          <strong className="metric-value accent">
+            {formatMoney(payment.totalPaid, currency)}
+          </strong>
         </div>
       </div>
 

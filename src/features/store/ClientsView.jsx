@@ -223,8 +223,8 @@ export function ClientsView({ storeId }) {
             <strong>
               {[deactivateTarget.name, deactivateTarget.lastName].filter(Boolean).join(' ')}
             </strong>
-            ? No podrá registrar nuevas compras ni iniciar sesión. Si tiene saldo pendiente de
-            pago, el sistema rechazará la baja.
+            ? No podrá registrar nuevas compras ni iniciar sesión. Si tiene saldo pendiente de pago,
+            el sistema rechazará la baja.
           </p>
           <div className="form-actions">
             <button
@@ -443,7 +443,9 @@ function ClientCreditModal({ storeId, client, onClose }) {
       ]);
       setCreditLine(lineRes.status === 'fulfilled' ? lineRes.value : null);
       setActiveCondition(condRes.status === 'fulfilled' ? condRes.value : null);
-      setHistory(histRes.status === 'fulfilled' && Array.isArray(histRes.value) ? histRes.value : []);
+      setHistory(
+        histRes.status === 'fulfilled' && Array.isArray(histRes.value) ? histRes.value : [],
+      );
     } finally {
       setLoading(false);
     }
@@ -505,7 +507,11 @@ function ClientCreditModal({ storeId, client, onClose }) {
         <div>
           <DetailGrid
             items={[
-              { label: 'Documento', value: `${client.documentType} ${client.documentNumber}`, tabular: true },
+              {
+                label: 'Documento',
+                value: `${client.documentType} ${client.documentNumber}`,
+                tabular: true,
+              },
               { label: 'Estado', value: <StatusBadge status={client.status} /> },
               { label: 'Teléfono', value: client.phone || '—', tabular: true },
               { label: 'Correo', value: client.email || '—' },
@@ -923,10 +929,7 @@ function CreditConditionForm({ storeId, client, activeCondition, onSaved }) {
 
 function RateFieldsGroup({ idPrefix, title, rate, onChange, teaPreview, disabled }) {
   return (
-    <div
-      className="panel"
-      style={{ marginTop: 14, padding: 14, background: 'var(--bg-subtle)' }}
-    >
+    <div className="panel" style={{ marginTop: 14, padding: 14, background: 'var(--bg-subtle)' }}>
       <div
         style={{
           display: 'flex',

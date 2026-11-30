@@ -29,11 +29,7 @@ export function AppShell({
   return (
     <div className="workspace-shell">
       {sidebarOpen && (
-        <div
-          className="sidebar-overlay"
-          aria-hidden="true"
-          onClick={() => setSidebarOpen(false)}
-        />
+        <div className="sidebar-overlay" aria-hidden="true" onClick={() => setSidebarOpen(false)} />
       )}
 
       <aside className={`workspace-sidebar ${sidebarOpen ? 'open' : ''}`}>
@@ -136,11 +132,7 @@ export function AppShell({
           {globalNotice && (
             <div className="alert alert-success" role="status">
               <span>{globalNotice}</span>
-              <button
-                type="button"
-                className="btn btn-sm"
-                onClick={() => setGlobalNotice('')}
-              >
+              <button type="button" className="btn btn-sm" onClick={() => setGlobalNotice('')}>
                 Cerrar
               </button>
             </div>

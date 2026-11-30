@@ -139,10 +139,7 @@ export function ClientOverviewView() {
                     },
                     {
                       label: 'TEA compensatoria',
-                      value: formatRatePercent(
-                        condition.compensatoryRate?.effectiveAnnualRate,
-                        6,
-                      ),
+                      value: formatRatePercent(condition.compensatoryRate?.effectiveAnnualRate, 6),
                       tabular: true,
                     },
                     {

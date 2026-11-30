@@ -92,8 +92,7 @@ export function AuditView() {
     {
       key: 'entityType',
       label: 'Recurso',
-      render: (r) =>
-        r.entityType ? `${r.entityType}${r.entityId ? ` #${r.entityId}` : ''}` : '—',
+      render: (r) => (r.entityType ? `${r.entityType}${r.entityId ? ` #${r.entityId}` : ''}` : '—'),
     },
     { key: 'detail', label: 'Detalle', render: (r) => r.detail || '—' },
     { key: 'ip', label: 'IP', tabular: true, render: (r) => r.ip || '—' },
