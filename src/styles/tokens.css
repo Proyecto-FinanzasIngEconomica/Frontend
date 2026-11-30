@@ -1,0 +1,96 @@
+:root {
+  --font-sans: Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Paleta institucional CrediFlow (conservada del repositorio) */
+  --blue: #0865bd;
+  --blue-hover: #07549e;
+  --blue-dark: #085ba8;
+  --blue-focus: #4a9df1;
+  --blue-tint-1: #f0f6ff;
+  --blue-tint-2: #edf5ff;
+  --blue-tint-3: #eaf3fe;
+  --blue-border: #dce9f7;
+
+  --bg-canvas: #f6f8fc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f4f6fa;
+  --bg-table-head: #f3f6fb;
+  --bg-hover: #f8fafd;
+
+  --text-primary: #253247;
+  --text-strong: #303d52;
+  --text-secondary: #52677d;
+  --text-muted: #6d788a;
+  --text-subtle: #7b8799;
+
+  --border: #e5eaf2;
+  --border-strong: #dfe7f1;
+  --border-input: #dce5f2;
+
+  --success-text: #1b7855;
+  --success-bg: #edf8f3;
+  --success-border: #d2ebdf;
+
+  --warning-text: #8a5b13;
+  --warning-bg: #fff3d9;
+  --warning-border: #ead2a4;
+
+  --danger-text: #b43434;
+  --danger-bg: #fff0f1;
+  --danger-border: #f4d3d7;
+
+  --neutral-text: #52677d;
+  --neutral-bg: #f3f6fb;
+  --neutral-border: #dfe7f1;
+
+  --backdrop: rgba(24, 43, 72, 0.38);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+[data-theme='dark'] {
+  --blue: #4a9df1;
+  --blue-hover: #5799da;
+  --blue-dark: #7ab8f5;
+  --blue-focus: #4a9df1;
+  --blue-tint-1: #162436;
+  --blue-tint-2: #192a40;
+  --blue-tint-3: #1d324c;
+  --blue-border: #2a4365;
+
+  --bg-canvas: #121a26;
+  --bg-surface: #182232;
+  --bg-subtle: #1e2a3d;
+  --bg-table-head: #1c283a;
+  --bg-hover: #213046;
+
+  --text-primary: #edf2f8;
+  --text-strong: #ffffff;
+  --text-secondary: #b9c5d6;
+  --text-muted: #93a2b7;
+  --text-subtle: #7b8ba1;
+
+  --border: #26354b;
+  --border-strong: #30435f;
+  --border-input: #334866;
+
+  --success-text: #65c9a3;
+  --success-bg: #132d25;
+  --success-border: #214e40;
+
+  --warning-text: #e3b25d;
+  --warning-bg: #2e2413;
+  --warning-border: #53401f;
+
+  --danger-text: #e37b86;
+  --danger-bg: #32181c;
+  --danger-border: #592930;
+
+  --neutral-text: #b9c5d6;
+  --neutral-bg: #1e2a3d;
+  --neutral-border: #30435f;
+
+  --backdrop: rgba(8, 13, 21, 0.65);
+}
