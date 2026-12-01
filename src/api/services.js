@@ -214,6 +214,14 @@ export const paymentsApi = {
 };
 
 export const portalApi = {
+  buy({ productId, quantity, modality, installmentCount }) {
+    return httpClient.post('/api/v1/me/purchases', {
+      modality,
+      ...(modality === 'INSTALLMENTS' && { installmentCount }),
+      items: [{ productId, quantity }],
+    });
+  },
+
   profile() {
     return httpClient.get('/api/v1/me/profile');
   },
