@@ -112,7 +112,7 @@ function PurchaseDialog({ product, onClose, onPurchased }) {
   );
 }
 
-export function ClientCatalogView() {
+export function ClientCatalogView({ showPurchaseAction = false } = {}) {
   const [product, setProduct] = useState(null);
   const [receipt, setReceipt] = useState(null);
   const [page, setPage] = useState(0);
@@ -155,7 +155,7 @@ export function ClientCatalogView() {
       ),
     },
     { key: 'brand', label: 'Marca', render: (r) => r.brand || '—' },
-    { key: 'unitOfMeasure', label: 'Unidad' },
+    { key: 'stock', label: 'Stock', tabular: true, render: (r) => r.stock ?? 'Sin información' },
     {
       key: 'cashPrice',
       label: 'Precio contado',
@@ -233,7 +233,7 @@ export function ClientCatalogView() {
       )}
       <div className="panel">
         <DataTable
-          columns={columns}
+          columns={showPurchaseAction ? columns : columns.filter(({ key }) => key !== 'buy')}
           rows={data?.content || []}
           loading={loading}
           error={error}
